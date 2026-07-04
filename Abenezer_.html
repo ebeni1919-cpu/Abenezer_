@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ebeni's Portfolio</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-size: cover;
+            background-attachment: fixed;
+            background-image: url("Screenshot_20260429_232458_One UI Home.jpg");
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        
+
+
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        header a {
+            color: rgba(255, 255, 255, 1.0);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        header a:hover {
+            color: #ffd700;
+            background: rgba(255,255,255,0.1);
+        }
+
+       
+
+
+        #im {
+            display: block;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 4px solid #1a1a2e;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        #im:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        
+
+
+        .image-controls {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .image-controls button {
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .image-controls button:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .image-counter {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* ===== SKILLS ===== */
+        .skill-list {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .skill-list li {
+            background: #e2e2e2;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-list li:hover {
+            background: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ===== PROJECT TABLE ===== */
+        #pro {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #pro th {
+            background: #1a1a2e;
+            color: white;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+
+        #pro td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        #pro tr {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        #pro tr:hover {
+            background: #f5f5f5;
+        }
+
+        #pro td:first-child {
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        /* ===== CONTACT FORM ===== */
+        form label {
+            display: inline-block;
+            width: 100px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        form input, form textarea {
+            width: 70%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus, form textarea:focus {
+            border-color: #1a1a2e;
+            outline: none;
+            box-shadow: 0 0 8px rgba(26, 26, 46, 0.2);
+        }
+
+        button[type="submit"] {
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+
+
+
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+       
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a2e;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+            transform: translateY(-5px);
+        }
+
+        /* ===== FADE-IN ANIMATION ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+
+            header a {
+                display: inline-block;
+                margin: 5px 8px;
+                font-size: 0.9rem;
+                padding: 5px 10px;
+            }
+
+            #im {
+                width: 200px;
+                height: 200px;
+            }
+
+            form label {
+                display: block;
+                width: 100%;
+            }
+
+            form input, form textarea {
+                width: 100%;
+            }
+
+            .skill-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #pro {
+                font-size: 12px;
+            }
+
+            #pro td, #pro th {
+                padding: 6px;
+            }
+
+            .image-controls button {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1, h2, h3 {
+                font-size: 1.3rem;
+            }
+
+            .skill-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+            }
+
+            .skill-list li {
+                font-size: 0.9rem;
+                padding: 8px;
+            }
+
+            #pro {
+                font-size: 10px;
+            }
+
+            #pro td, #pro th {
+                padding: 4px;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#project">Project</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section id="about">
+        <div class="container">
+            <h2 style="text-align: center;">About Me</h2>
+            
+            
+            <div class="image-controls">
+                <button onclick="cycleImage()">🔄 Change Image</button>
+            </div>
+            <div class="image-counter">
+                <span id="imageCounter">Image 1 of 2</span>
+            </div>
+            
+            <!-- Profile Image -->
+            <img id="im" src="Screenshot_20260429_232458_One UI Home.jpg" alt="Ebeni's profile photo">
+            
+            <!-- About Text -->
+            <p style="text-align: center; font-size: 1.1rem; line-height: 1.8;">
+                Hello! I'm <strong>Ebeni</strong>, 
+                I am a passionate Computer Science student at Wachemo University, 
+                driven to build practical, user-friendly web solutions. 
+                I blend strong programming fundamentals with modern web technologies. 
+                Always curious, always improving — 
+                I strive to turn ideas into functional, elegant digital experiences.
+            </p>
+        </div>
+    </section>
+
+
+    <section id="skills">
+        <div class="container">
+            <h2>My Skills</h2>
+            <ul class="skill-list">
+                <li>C++</li>
+                <li>DSA</li>
+                <li>Networking</li>
+                <li>SQL</li>
+                <li>OOP in Java</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <section id="project">
+        <div class="container">
+            <h2>My Projects</h2>
+            <table id="pro">
+                <thead>
+                    <tr>
+                        <th>Projects</th>
+                        <th>Description</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Self-diagnosis System</td>
+                        <td>Use to check your health without a doctor</td>
+                        <td>2026</td>
+                    </tr>
+                    <tr>
+                        <td>Budget Track System</td>
+                        <td>Use to manage budget wisely</td>
+                        <td>2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <form action="mailto:ebeni1919@gmail.com" method="post" enctype="text/plain">
+                <label for="name">Your Name :</label>
+                <input type="text" name="name" id="name" placeholder="Enter your full name" required><br>
+                
+                <label for="email">Email :</label>
+                <input type="email" name="email" id="email" placeholder="lifel123@gmail.com" required><br>
+                
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" placeholder="Write your idea here" rows="4" cols="24"></textarea><br>
+                
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+
+    <footer>
+        <div>
+            <p><strong>Contact me with</strong></p>
+            <p>📞 Phone : +251 938 560 388</p>
+            <p>📧 <a href="mailto:ebeni1919@gmail.com">ebeni1919@gmail.com</a></p>
+            <p id="footerYear">&copy; 2026 Ebenezer. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <a href="#" class="back-to-top" id="backToTop">⬆</a>
+
+   
+    <script>
+       
+        window.addEventListener("load", function() {
+            console.log("%c Welcome to Ebeni's Portfolio!", "font-size: 20px; color: gold; font-weight: bold;");
+            console.log("%cBuilt with  using HTML, CSS & JavaScript", "font-size: 14px; color: #333;");
+            
+            let userName = prompt("👋 Welcome! What's your name?");
+            if (userName && userName.trim() !== "") {
+                alert("Welcome, " + userName + "! ");
+                console.log("User welcomed:", userName);
+            }
+        });
+
+        
+        let currentImageIndex = 0;
+        const images = [
+            "Screenshot_20260429_232458_One UI Home.jpg",
+            "Screenshot_20260430_092124_Gallery.jpg"
+        ];
+        const imageDescriptions = [
+            "Background Image",
+            "Profile Photo"
+        ];
+
+        function updateImage() {
+            const img = document.getElementById("im");
+            img.src = images[currentImageIndex];
+            img.alt = imageDescriptions[currentImageIndex];
+            
+
+            document.getElementById("imageCounter").textContent = 
+                " Image " + (currentImageIndex + 1) + " of " + images.length + " - " + imageDescriptions[currentImageIndex];
+            
+            
+            img.style.animation = "none";
+            setTimeout(() => {
+                img.style.animation = "fadeIn 0.5s ease";
+            }, 10);
+            
+            console.log("Image changed to:", imageDescriptions[currentImageIndex]);
+        }
+
+
+        function cycleImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateImage();
+        }
+
+        // Keyboard shortcut: Space or Right Arrow
+        document.addEventListener("keydown", function(event) {
+            if (event.key === " " || event.key === "Space" || event.key === "ArrowRight") {
+                cycleImage();
+                event.preventDefault();
+            }
+        });
+
+        console.log(" Press Spacebar or → arrow to change images!");
+
+        
+        document.querySelectorAll(".skill-list li").forEach(function(skill) {
+            skill.addEventListener("click", function() {
+                const skillName = this.textContent;
+                const messages = {
+                    "C++": "⚡ System programming language",
+                    "DSA": "📊 Data Structures & Algorithms",
+                    "Networking": "🌐 Network protocols & security",
+                    "SQL": "🗄️ Database management",
+                    "OOP in Java": "☕ Object-oriented programming",
+                    "HTML": "🌍 Web structure",
+                    "CSS": "🎨 Web styling",
+                    "JavaScript": "🚀 Web interactivity"
+                };
+                
+                const message = messages[skillName] || " Great skill!";
+                alert("💡 " + skillName + "\n\n" + message);
+                
+                // Highlight animation
+                this.style.backgroundColor = "#ffd700";
+                this.style.transform = "scale(1.15)";
+                this.style.boxShadow = "0 4px 15px rgba(255, 215, 0, 0.6)";
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = "";
+                    this.style.transform = "";
+                    this.style.boxShadow = "";
+                }, 1000);
+                
+                console.log("Skill clicked:", skillName);
+            });
+        });
+
+        
+        document.querySelectorAll("#pro tbody tr").forEach(function(row) {
+            row.addEventListener("click", function() {
+                const projectName = this.querySelector("td:first-child").textContent;
+                const description = this.querySelector("td:nth-child(2)").textContent;
+                const year = this.querySelector("td:nth-child(3)").textContent;
+                
+                alert(" Project: " + projectName + 
+                      "\n\n Description: " + description + 
+                      "\n Year: " + year +
+                      "\n\nClick OK to learn more!");
+                console.log("Project selected:", projectName);
+            });
+        });
+
+       
+        document.querySelector("form").addEventListener("submit", function(event) {
+            let name = document.querySelector("#name").value;
+            let email = document.querySelector("#email").value;
+            let message = document.querySelector("#message").value;
+            
+            if (name.trim() === "") {
+                alert(" Please enter your name!");
+                document.querySelector("#name").style.borderColor = "red";
+                event.preventDefault();
+                return;
+            }
+            
+            if (!email.includes("@") || !email.includes(".")) {
+                alert(" Please enter a valid email address!");
+                document.querySelector("#email").style.borderColor = "red";
+                event.preventDefault();
+                return;
+            }
+            
+            if (message.trim() === "") {
+                alert(" Please write a message!");
+                document.querySelector("#message").style.borderColor = "red";
+                event.preventDefault();
+                return;
+            }
+            
+            alert(" Thank you for your message, " + name + "! I'll get back to you soon.");
+            console.log("Form submitted by:", name, email);
+        });
+
+        
+        document.querySelectorAll("form input, form textarea").forEach(function(input) {
+            input.addEventListener("input", function() {
+                this.style.borderColor = "#ddd";
+            });
+        });
+
+
+        window.addEventListener("scroll", function() {
+            const backToTop = document.getElementById("backToTop");
+            if (window.scrollY > 300) {
+                backToTop.style.display = "block";
+                backToTop.style.opacity = "1";
+            } else {
+                backToTop.style.display = "none";
+            }
+        });
+
+    
+        const year = new Date().getFullYear();
+        const footerYear = document.getElementById("footerYear");
+        if (footerYear) {
+            footerYear.textContent = "© " + year + " Ebenezer. All rights reserved.";
+        }
+
+        // ===== 8. CONSOLE FUN =====
+        console.log(" All JavaScript loaded successfully!");
+        console.log(" Skills:", ["C++", "DSA", "Networking", "SQL", "OOP in Java", "HTML", "CSS", "JavaScript"]);
+        console.log(" Try these features:");
+        console.log("   - Click any skill");
+        console.log("   - Press Spacebar or → arrow to change images");
+        console.log("   - Click project table rows");
+        console.log("   - Submit the contact form");
+        console.log(" Tip: Open console (F12) to see more!");
+        updateImage();
+    </script>
+</body>
+</html>
